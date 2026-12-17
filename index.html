@@ -171,6 +171,19 @@
     footer{padding-bottom:90px}
   }
 </style>
+<!-- ======= Meta Pixel ======= -->
+<script>
+  const META_PIXEL_ID = "319959408553114";
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=319959408553114&ev=PageView&noscript=1"/></noscript>
+<!-- ======= End Meta Pixel ======= -->
 </head>
 <body>
 
@@ -298,6 +311,11 @@
   const CHECKOUT_URL = "https://shop.wordfettigroup.com/case-study/";
 
   document.querySelectorAll('.js-checkout').forEach(a => a.href = CHECKOUT_URL);
+
+  // Meta Pixel: InitiateCheckout when any buy button is clicked
+  document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', () => {
+    if (window.fbq) fbq('track', 'InitiateCheckout', {value: 9.00, currency: 'USD', content_name: '7 Figures in Part-Time Hours Case Study'});
+  }));
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Fade-in on scroll
