@@ -310,7 +310,25 @@
   /* ====== SET YOUR CHECKOUT LINK HERE (every button uses it) ====== */
   const CHECKOUT_URL = "https://shop.wordfettigroup.com/case-study/";
 
-  document.querySelectorAll('.js-checkout').forEach(a => a.href = CHECKOUT_URL);
+  // UTM tracking: carry the visitor's source through to the ThriveCart checkout,
+  // and remember it (90 days) so the thank-you page can tag Calendly bookings with it
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  const pageParams = new URLSearchParams(location.search);
+  let utm = {};
+  UTM_KEYS.forEach(k => { if (pageParams.get(k)) utm[k] = pageParams.get(k); });
+  if (Object.keys(utm).length) {
+    const shared = /(^|\.)anitasiek\.com$/.test(location.hostname) ? '; domain=.anitasiek.com' : '';
+    document.cookie = 'as_utm=' + encodeURIComponent(JSON.stringify(utm)) + '; path=/; max-age=7776000; SameSite=Lax' + shared;
+  } else {
+    const saved = document.cookie.match(/(?:^|; )as_utm=([^;]*)/);
+    try { if (saved) utm = JSON.parse(decodeURIComponent(saved[1])) || {}; } catch(e) {}
+  }
+  const checkoutUrl = new URL(CHECKOUT_URL);
+  UTM_KEYS.forEach(k => { if (utm[k]) checkoutUrl.searchParams.set(k, utm[k]); });
+  // Meta's ad click ID, so the checkout pixel can match the sale to the ad
+  if (pageParams.get('fbclid')) checkoutUrl.searchParams.set('fbclid', pageParams.get('fbclid'));
+
+  document.querySelectorAll('.js-checkout').forEach(a => a.href = checkoutUrl.toString());
 
   // Meta Pixel: InitiateCheckout when any buy button is clicked
   document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', () => {
