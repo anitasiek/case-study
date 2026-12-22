@@ -330,9 +330,9 @@
 
   document.querySelectorAll('.js-checkout').forEach(a => a.href = checkoutUrl.toString());
 
-  // Meta Pixel: InitiateCheckout when any buy button is clicked
+  // Meta Pixel: AddToCart when any buy button is clicked (ThriveCart sends InitiateCheckout itself, after the email)
   document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', () => {
-    if (window.fbq) fbq('track', 'InitiateCheckout', {value: 9.00, currency: 'USD', content_name: '7 Figures in Part-Time Hours Case Study'});
+    if (window.fbq) fbq('track', 'AddToCart', {value: 9.00, currency: 'USD', content_name: '7 Figures in Part-Time Hours Case Study', content_type: 'product'});
   }));
   document.getElementById('yr').textContent = new Date().getFullYear();
 
